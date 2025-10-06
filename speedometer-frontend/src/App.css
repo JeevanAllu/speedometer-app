@@ -1,0 +1,237 @@
+/* =======================
+   Global Styles
+======================= */
+body {
+    margin: 0;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.6;
+    background-image: url('/public/car.jpg');
+    background-blend-mode: overlay, normal; 
+    background-size: cover;
+    background-attachment: fixed; 
+    background-position: center center;
+    animation: gradientShift 15s ease infinite alternate; 
+    transition: all 0.5s ease-in-out;
+    /* background: radial-gradient(circle at top left, #1a2a6c, #b21f1f, #fdbb2d); */
+    background-blend-mode: overlay, normal;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =======================
+   Speedometer Text Styling
+======================= */
+.speedometer-container svg text.current-value {
+    fill: #eeeeee !important;
+    font-weight: 700;
+    text-shadow: 0 0 5px rgba(218, 69, 69, 0.5);
+}
+.speedometer-container svg text.max-value,
+.speedometer-container svg text.min-value {
+    fill: #CCCCCC !important;
+}
+.speedometer-container svg text.segment-value {
+    fill: #E0E0E0 !important;
+}
+
+/* =======================
+   Main Container
+======================= */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: all 0.4s ease-in-out;
+}
+
+/* =======================
+   Header
+======================= */
+.app-header {
+    margin-top: 50px;
+    padding: 15px 40px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: fadeDown 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes fadeDown {
+    from { transform: translateY(-40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.app-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 
+        0 0 5px rgba(255, 255, 255, 0.6),
+        0 0 15px rgba(0, 198, 255, 0.5),
+        0 0 30px rgba(0, 198, 255, 0.8);
+    letter-spacing: 2px;
+    animation: glowPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { text-shadow: 0 0 10px #00e6ff, 0 0 20px #00e6ff; }
+    to { text-shadow: 0 0 15px #00e6ff, 0 0 35px #00e6ff, 0 0 70px #00e6ff; }
+}
+
+/* =======================
+   Speedometer Section
+======================= */
+.speedometer-container {
+    margin-top: 40px;
+    padding: 50px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 15px 50px rgba(0, 0, 0, 0.6),
+        inset 0 0 50px rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px) saturate(180%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeInScale 1s ease-out;
+}
+
+.speedometer-container > div:first-child {
+    margin-bottom: 20px;
+}
+
+@keyframes fadeInScale {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* =======================
+   Buttons
+======================= */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.control-button {
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 16px 45px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    letter-spacing: 0.8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    color: white;
+    text-transform: uppercase;
+}
+
+.control-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+    border-radius: 15px;
+}
+
+/* Start button */
+.control-button.start {
+    background: linear-gradient(135deg, #00c6ff 10%, #0072ff 90%);
+    box-shadow: 0 0 25px rgba(0, 114, 255, 0.8);
+}
+
+.control-button.start:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(0, 114, 255, 1);
+}
+
+/* Stop button */
+.control-button.stop {
+    background: linear-gradient(135deg, #ff5858 10%, #f09819 90%);
+    box-shadow: 0 0 25px rgba(240, 152, 25, 0.8);
+}
+
+.control-button.stop:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(240, 152, 25, 1);
+}
+
+.control-button.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* =======================
+   Footer Text
+======================= */
+.footer-text {
+    margin-top: 35px;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #e0e0e0;
+    opacity: 0;
+    animation: fadeIn 2s ease-out 1s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =======================
+   Responsive Design
+======================= */
+@media (max-width: 900px) {
+    .speedometer-container {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-title {
+        font-size: 2rem;
+    }
+    .speedometer-container {
+        width: 90%;
+        padding: 20px;
+        margin-top: 25px;
+    }
+    .button-container {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 25px;
+        width: 80%;
+    }
+    .control-button {
+        font-size: 1.3rem;
+        padding: 14px 20px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .control-button.start:hover,
+    .control-button.stop:hover {
+        transform: scale(1.02);
+    }
+    .footer-text {
+        font-size: 1rem;
+    }
+}
